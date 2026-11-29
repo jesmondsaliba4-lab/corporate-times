@@ -3,7 +3,7 @@
 Malta’s corporate observatory, within the wider work of Corporate ID Group, developed in collaboration with ThinkPeople Nexus. Developed by C-ai.US.
 
 ## What is here
-- `index.html` — the whole portal (single page, hash-routed). Articles from the January–October 2026 print editions are embedded as data.
+- `index.html` — the whole portal (single page, hash-routed). Articles from the January–November 2026 print editions are embedded as data; the November edition also has its printed pages as a PDF in `editions/`.
 - `img/` — article photos, adverts, illustrations, Thinking images and the v3 horizontal logo.
 - `api/live.js` — Vercel function that gathers, every minute (edge cache; open pages re-check every 2 minutes and when the tab is reopened):
   - Malta Observer World News Dispatch: `maltaobserver.com/api/world-dispatch`
