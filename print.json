@@ -6,7 +6,8 @@
    "id": "fm",
    "image": "https://www.corporate-times.com/img/ads/financemalta.jpg",
    "caption": "FinanceMalta",
-   "url": "https://financemalta.org/"
+   "url": "https://financemalta.org/",
+   "note": "November 2026 campaign: \"It's good business to be in the right company\""
   },
   {
    "id": "antes",
@@ -29,6 +30,12 @@
    "id": "deepal",
    "image": "https://www.corporate-times.com/img/ads/deepal.jpg",
    "caption": "Deepal"
+  },
+  {
+   "id": "go",
+   "image": "https://www.corporate-times.com/img/ads/go-microsoft-365.jpg",
+   "caption": "GO Business Plus with Microsoft 365",
+   "url": "https://www.go.com.mt/business/microsoft-365/"
   }
  ],
  "opinion": [
