@@ -79,5 +79,11 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/a/:id",
+      "destination": "/api/share?id=:id"
+    }
   ]
 }

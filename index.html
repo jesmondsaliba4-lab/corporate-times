@@ -9,7 +9,12 @@
 <meta name="description" content="The Corporate Times: Malta’s Corporate &amp; Business Journal. Business, finance, law and people, with the Malta Observer’s World News Dispatch and Thinking from ThinkPeople Nexus.">
 <meta property="og:title" content="The Corporate Times">
 <meta property="og:description" content="Malta’s Corporate &amp; Business Journal. Business · Finance · Law · People.">
-<meta property="og:image" content="https://corporate-times.com/img/ct-logo.png">
+<meta property="og:image" content="https://corporate-times.com/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="The Corporate Times">
+<meta property="og:url" content="https://corporate-times.com/">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0D1B2A">
 <title>The Corporate Times</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -851,6 +856,13 @@ body.acc-mode .accfoot{display:block;margin-top:56px;background:#fff;border-top:
 .acc-hero-art{display:flex;align-items:center;justify-content:center;background:var(--hbg,#f3f3f3);min-height:320px;overflow:hidden}
 .acc-hero-art img{display:block;width:100%;height:100%;max-height:560px;object-fit:cover}
 @media (max-width:860px){.acc-hero{grid-template-columns:minmax(0,1fr)}.acc-hero-art{order:-1;min-height:0}.acc-hero-art img{max-height:420px}}
+/* Share a story (Jes, 30 Nov 2026): /a/<id> carries the story's own preview on LinkedIn, X, WhatsApp and Facebook */
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0}
+.share .lbl{font:700 11px/1 var(--sans,system-ui,sans-serif);letter-spacing:.14em;text-transform:uppercase;color:#8a7a5a;margin-right:4px}
+.share a,.share button{font:600 13px/1 var(--sans,system-ui,sans-serif);color:#0A1D45;background:#fff;border:1px solid #d9d2c3;border-radius:999px;padding:7px 12px;text-decoration:none;cursor:pointer}
+.share a:hover,.share button:hover{border-color:#B98A2E;color:#8a6420}
+.share .in{background:#0A66C2;border-color:#0A66C2;color:#fff}.share .in:hover{color:#fff;filter:brightness(1.08)}
+@media print{.share{display:none}}
 </style>
 
 </head>
@@ -1448,6 +1460,17 @@ function runSearch(){
     res.innerHTML += `<li class="cde-hits"><h2 class="grp" style="margin-top:20px">FROM THE CDE.NEWS ARCHIVE · ${ch.length} ${ch.length>1?'STORIES':'STORY'}</h2></li>` + ch.slice(0,40).map(([k,it])=>`<li><div class="t"><p class="kicker"><a href="#x-${k}">${esc(CDE[k].l)}</a></p><h3><a href="${cdeHref(it)}">${esc(it.t)}</a></h3><p>${esc(it.x)}</p><p class="meta">${esc(cdeDate(it.d))}</p></div></li>`).join('');
   }
 }
+// The story's shareable address: corporate-times.com/a/<id> shows its own headline and picture when shared
+const shareUrl = a => `https://corporate-times.com/a/${encodeURIComponent(a.id)}`;
+function shareBar(a, title){
+  const u = encodeURIComponent(shareUrl(a)), t = encodeURIComponent(title + ' · The Corporate Times');
+  return `<div class="share" aria-label="Share this story"><span class="lbl">Share</span>
+    <a class="in" href="https://www.linkedin.com/sharing/share-offsite/?url=${u}" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://x.com/intent/post?url=${u}&text=${t}" target="_blank" rel="noopener">X</a>
+    <a href="https://wa.me/?text=${t}%20${u}" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="mailto:?subject=${t}&body=${u}">Email</a>
+    <button type="button" onclick="(navigator.clipboard?navigator.clipboard.writeText('${shareUrl(a)}'):Promise.reject()).then(()=>{this.textContent='Link copied'}).catch(()=>{prompt('Copy this link','${shareUrl(a)}')})">Copy link</button></div>`;
+}
 function viewArticle(id){
   const a = BY[id];
   // A desk story (released on publish.tpnintel.com) arrives with the live feed a moment after the page opens.
@@ -1481,6 +1504,7 @@ function viewArticle(id){
       <h1>${esc(h1)}</h1>
       ${standfirst}
       <div class="byline">${a.by?`<span>By <strong>${esc(a.by)}</strong></span>`:`<span><strong>The Corporate Times</strong></span>`}<span>${esc(a.desk ? deskDate(a.date) : ISSUE[a.issue].date)}</span>${a.desk ? '<span>Online</span>' : `<span><a href="#e-${a.issue}">${esc(edLabel(a.issue))} edition</a>${a.page?` · print page ${a.page}`:''}</span>`}<span>${mins(a)} min read</span></div>
+      ${shareBar(a, h1)}
     </div>
     <div class="cols">
       <div class="prose">${body}
